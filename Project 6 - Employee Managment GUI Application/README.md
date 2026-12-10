@@ -1,16 +1,14 @@
-<<<<<<< HEAD
 # Employee Management System
 
-A desktop Employee Management System built with **Java Swing**. It lets an administrator log in, manage departments, add and update employees (full-time and part-time), and view everyone in a table. All data is stored in plain-text CSV files, so no database is required.
+A desktop Employee Management System built with **Java Swing**. An administrator can log in, manage departments, add and update employees (full-time and part-time), and view everyone in a table. All data is stored in plain-text CSV files, so no database is required.
 
-This project was built as part of Lab 6 / Homework.
+Built as **Project 6** of the Object-Oriented Programming (OOP) using Java course.
 
 ---
 
 ## Table of Contents
 
 - [Features](#features)
-- [Download and Run (Windows)](#download-and-run-windows)
 - [Run from Source](#run-from-source)
 - [Login Credentials](#login-credentials)
 - [Data Files](#data-files)
@@ -18,6 +16,7 @@ This project was built as part of Lab 6 / Homework.
 - [Validation Rules](#validation-rules)
 - [Project Structure](#project-structure)
 - [Known Limitations](#known-limitations)
+- [Built With](#built-with)
 
 ---
 
@@ -35,20 +34,18 @@ This project was built as part of Lab 6 / Homework.
 
 ---
 
+<!--
 ## Download and Run (Windows)
 
-A ready-to-run Windows build is provided so you don't need to compile anything:
+Uncomment this section once the zip is uploaded to the repository's Releases page.
 
-**`Lab6HW-v1.0.0-Windows-x64.zip`**
-
-1. Download `Lab6HW-v1.0.0-Windows-x64.zip` (from the repository's **Releases** page or the file list).
-2. Extract the zip to any folder.
+1. Download `Lab6HW-v1.0.0-Windows-x64.zip`.
+2. Extract it to any folder.
 3. Double-click the `.exe` inside to launch the program.
-4. Log in with the credentials listed [below](#login-credentials).
+4. Log in with the credentials listed below.
 
-> The app creates a `data/` folder next to where it is launched. Keep the extracted files together in one folder so your saved data stays in the same place. If the program doesn't start, make sure Java is installed on your machine.
-
----
+The app creates a `data/` folder next to where it is launched, so keep the extracted files together in one folder. If the program doesn't start, make sure Java is installed.
+-->
 
 ## Run from Source
 
@@ -59,6 +56,14 @@ A ready-to-run Windows build is provided so you don't need to compile anything:
 ### Steps
 
 All source files are in the `BackEnd` package, and the images are loaded as classpath resources, so they must be copied next to the compiled classes.
+
+First, open a terminal **inside the project folder** (the one that contains the `BackEnd` folder):
+
+```bash
+cd "Project 6 - Employee Managment GUI Application"
+```
+
+Then:
 
 ```bash
 # 1. Compile
@@ -71,7 +76,9 @@ cp BackEnd/*.png out/BackEnd/
 java -cp out BackEnd.Main
 ```
 
-On Windows (Command Prompt), use `copy BackEnd\*.png out\BackEnd\` for step 2.
+On Windows Command Prompt, use `copy BackEnd\*.png out\BackEnd\` for step 2.
+
+Run the program from the project folder so the `data/` folder is created in the right place.
 
 Alternatively, open the project in an IDE (IntelliJ IDEA, Eclipse, VS Code, NetBeans) and run `Main.java`. Make sure `BackG.png` and `loginpage.png` are on the classpath inside the `BackEnd` package.
 
@@ -91,14 +98,14 @@ These credentials are hardcoded in `AuthService.java`.
 
 The program stores its data in a `data/` folder, which is created automatically on first run:
 
-| File                  | Contents    |
-|-----------------------|-------------|
+| File                   | Contents    |
+|------------------------|-------------|
 | `data/departments.txt` | Departments |
 | `data/employees.txt`   | Employees   |
 
 ### Important: create your departments first
 
-The current interface lets you **search and rename** departments, but not create them. Departments are read from `data/departments.txt`, and the **Add Employee** screen needs at least one department to choose from. Before adding employees, create `data/departments.txt` with one department per line in the format `id,name`:
+The interface lets you **search and rename** departments, but not create them. The **Add Employee** screen needs at least one department to choose from, so before adding employees, create `data/departments.txt` with one department per line in the format `id,name`:
 
 ```
 1,Human Resources
@@ -108,9 +115,9 @@ The current interface lets you **search and rename** departments, but not create
 
 ### File formats
 
-**Departments**: `DepartmentID,Name`
+**Departments:** `DepartmentID,Name`
 
-**Employees**: `ID,FullName,Age,Type,Position,DepartmentID,Value1,Value2`
+**Employees:** `ID,FullName,Age,Type,Position,DepartmentID,Value1,Value2`
 
 ```
 101,Sara Ahmed,29,Full Time,Software Engineer,2,12000.0,1500.0
@@ -123,10 +130,10 @@ Lines that can't be parsed (bad numbers, unknown department, unknown type) are s
 
 ## Employee Types and Salary
 
-| Type          | Value 1       | Value 2       | Salary calculation          |
-|---------------|---------------|---------------|-----------------------------|
-| **Full Time** | Basic salary  | Bonus         | `basic salary + bonus`      |
-| **Part Time** | Hourly rate   | Hours worked  | `hourly rate × hours worked`|
+| Type          | Value 1      | Value 2      | Salary calculation           |
+|---------------|--------------|--------------|------------------------------|
+| **Full Time** | Basic salary | Bonus        | `basic salary + bonus`       |
+| **Part Time** | Hourly rate  | Hours worked | `hourly rate × hours worked` |
 
 The same two input fields are reused for both types, which is why the forms are labeled *Basic Salary / Hourly Rate* and *Bonus / Hours Worked*.
 
@@ -166,8 +173,8 @@ BackEnd/
 ├── PartTimeEmployee.java     # Salary = hourly rate × hours
 ├── Department.java           # Department model
 │
-├── EmployeeManager.java      # Employee business logic (add, update, delete, search, payroll)
-├── DepartmentManager.java    # Department business logic
+├── EmployeeManager.java      # Employee logic (add, update, delete, search, payroll)
+├── DepartmentManager.java    # Department logic
 ├── FileHandler.java          # Reads and writes the CSV files
 │
 ├── BackG.png                 # Background used by the panels
@@ -185,11 +192,10 @@ BackEnd/
 
 ## Known Limitations
 
-- The login credentials are hardcoded
+- The login credentials are hardcoded, and passwords are stored and compared as plain text
 - The UI has no screen for adding or deleting departments (the logic exists in `DepartmentManager`)
 - The UI has no delete button for employees (the logic exists in `EmployeeManager`)
 - The Add Employee screen only accepts whole numbers for salary, bonus, rate and hours, while the Update screen accepts decimals
-- Passwords are stored and compared as plain text
 
 ---
 
@@ -197,40 +203,3 @@ BackEnd/
 
 - Java
 - Java Swing / AWT
-=======
-# Java OOP Coursework Projects
-
-## About This Repository
-
-This repository contains projects and practical assignments developed as part of my **Object-Oriented Programming (OOP) course in Java**.
-
-The goal is to apply the concepts covered throughout the course by building projects of increasing complexity, strengthening my understanding of object-oriented design and Java programming.
-
-## Repository Structure
-
-Projects are organized into separate directories, with each project focusing on specific concepts and programming techniques covered in the coursework.
-
-```text
-Java-OOP/
-├── README.md
-├── Project-01/
-├── Project-02/
-└── ...
-```
-
-## Technologies
-
-- Java
-- Object-Oriented Programming (OOP)
-
-## Objectives
-
-- Apply theoretical OOP concepts through practical implementation.
-- Develop problem-solving and programming skills.
-- Practice writing organized, reusable, and maintainable Java code.
-- Track my progress throughout the course.
-
----
-
-*This repository will grow as I complete more coursework projects and explore additional OOP concepts.*
->>>>>>> 58162e608149369db7c8131f27b1466d9a703ddf

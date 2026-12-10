@@ -9,6 +9,7 @@ Built as **Project 6** of the Object-Oriented Programming (OOP) using Java cours
 ## Table of Contents
 
 - [Features](#features)
+- [Download and Run (Windows)](#download-and-run-windows)
 - [Run from Source](#run-from-source)
 - [Login Credentials](#login-credentials)
 - [Data Files](#data-files)
@@ -34,18 +35,18 @@ Built as **Project 6** of the Object-Oriented Programming (OOP) using Java cours
 
 ---
 
-<!--
 ## Download and Run (Windows)
 
-Uncomment this section once the zip is uploaded to the repository's Releases page.
+No compiling needed. A ready-to-run Windows build is included:
 
-1. Download `Lab6HW-v1.0.0-Windows-x64.zip`.
+**`Lab6HW-v1.0.0-Windows-x64.zip`**
+
+1. Download the zip file.
 2. Extract it to any folder.
-3. Double-click the `.exe` inside to launch the program.
-4. Log in with the credentials listed below.
+3. Double-click the `.exe` inside to launch the app.
+4. Log in with `admin` / `admin123`.
 
-The app creates a `data/` folder next to where it is launched, so keep the extracted files together in one folder. If the program doesn't start, make sure Java is installed.
--->
+Keep the extracted files together in one folder. The app creates a `data/` folder next to it to save your departments and employees. If the app doesn't start, make sure Java is installed.
 
 ## Run from Source
 
